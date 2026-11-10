@@ -5,6 +5,8 @@ return {
     ---@type table<string, vim.lsp.Config>
     servers = {
       eslint = {
+        -- projects without node_modules/eslint (not installed yet, or no eslint at all) are normal
+        handlers = { ["eslint/noLibrary"] = function() return {} end },
         settings = {
           -- helps eslint find the eslintrc when it's placed in a subfolder instead of the cwd root
           workingDirectories = { mode = "auto" },

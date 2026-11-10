@@ -1,44 +1,36 @@
 return {
   "petertriho/nvim-scrollbar",
-
-  dependencies = {
-    "kevinhwang91/nvim-hlslens",
-  },
+  -- v2 lands on main on 2026-11-16: drop this line after that
+  branch = "refactor/v2",
   event = "BufReadPost",
   opts = {
     set_highlights = true,
-    excluded_filetypes = {
-      "prompt",
-      "TelescopePrompt",
-      "noice",
-      "neo-tree",
-      "minifiles",
-      "mini.files",
-      "dashboard",
-      "alpha",
-      "lazy",
-      "mason",
-      "DressingInput",
-      "",
+    exclude = {
+      filetypes = {
+        "prompt",
+        "TelescopePrompt",
+        "noice",
+        "neo-tree",
+        "minifiles",
+        "mini.files",
+        "dashboard",
+        "alpha",
+        "lazy",
+        "mason",
+        "DressingInput",
+        "",
+      },
     },
-    handle = {
-      -- color = "#A9A9A9",
-    },
-    handlers = {
+    providers = {
       cursor = false,
-      diagnostic = true,
-      gitsigns = false, -- Requires gitsigns
-      handle = true,
-      search = true, -- Requires hlslens
-      ale = false, --
     },
     marks = {
-      Search = { color = "#FFA500", color_nr = 214 },
-      Error = { color = "#FF0000", color_nr = 196 },
-      Warn = { color = "#FFFF00", color_nr = 226 },
-      Info = { color = "#0000FF", color_nr = 21 },
-      Hint = { color = "#40E0D0", color_nr = 37 },
-      Misc = { color = "#D3D3D3", color_nr = 250 },
+      Search = { highlight = { fg = "#FFA500", ctermfg = 214 } },
+      Error = { highlight = { fg = "#FF0000", ctermfg = 196 } },
+      Warn = { highlight = { fg = "#FFFF00", ctermfg = 226 } },
+      Info = { highlight = { fg = "#0000FF", ctermfg = 21 } },
+      Hint = { highlight = { fg = "#40E0D0", ctermfg = 37 } },
+      Misc = { highlight = { fg = "#D3D3D3", ctermfg = 250 } },
     },
   },
 }

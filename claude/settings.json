@@ -11,7 +11,7 @@
   "editorMode": "vim",
   "preferredNotifChannel": "auto",
   "promptSuggestionEnabled": false,
-  "teammateMode": "auto",
+  "teammateMode": "in-process",
   "hooks": {
     "Stop": [
       {

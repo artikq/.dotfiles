@@ -75,7 +75,6 @@ alias die="fdie"
 dieport() { lsof -ti :$1 | xargs kill -9 2>/dev/null && echo "Killed all on port $1" || echo "Nothing on port $1"; }
 
 alias v="nvim"
-alias ls="eza --icons=auto --group-directories-first"
 alias ll="eza -la --icons=auto --group-directories-first --git"
 alias lt="eza --tree --level=2 --icons=auto --git-ignore"
 
@@ -98,4 +97,56 @@ madclaude() {
     # Not in nvim — launch a fresh instance
     nvim -c "terminal claude --dangerously-skip-permissions" -c "startinsert"
   fi
+}
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/mac/.local/bin:$PATH"
+
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+export DISABLE_TELEMETRY=1
+export DISABLE_ERROR_REPORTING=1
+export DO_NOT_TRACK=1
+export CLAUDE_CODE_AUTO_CONNECT_IDE=0
+
+claudex() (
+  local config="$HOME/.cli-proxy-api/config.yaml"
+  local proxy_token
+  proxy_token=$(command sed -nE '/^access:/,/^[^[:space:]#]/ {
+    /^  api-keys:/ {
+      n
+      s/^    - "([^"]+)"[[:space:]]*(#.*)?$/\1/p
+      q
+    }
+  }' "$config")
+
+  if [[ -z "$proxy_token" ]]; then
+    print -u2 "claudex: no API key found in $config"
+    return 1
+  fi
+
+  export ANTHROPIC_BASE_URL=http://127.0.0.1:8317
+  export ANTHROPIC_AUTH_TOKEN="$proxy_token"
+  unset ANTHROPIC_API_KEY
+  export ANTHROPIC_DEFAULT_OPUS_MODEL="codex-opus(medium)"
+  export ANTHROPIC_DEFAULT_FABLE_MODEL="codex-opus(max)"
+  export ANTHROPIC_DEFAULT_FABLE_MODEL_NAME="Fable · gpt-6.2-astra · max"
+  export ANTHROPIC_DEFAULT_OPUS_MODEL_NAME="Opus · gpt-6.2-astra · medium"
+  export ANTHROPIC_DEFAULT_SONNET_MODEL=codex-sonnet
+  export CLAUDE_CODE_AUTO_MODE_SERVER=0
+  export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-5
+  export ANTHROPIC_DEFAULT_SONNET_MODEL_NAME="Sonnet · gpt-6.2-sol"
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL=codex-haiku
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME="Haiku · gpt-6-luna"
+  export ANTHROPIC_MODEL=opus
+  export CLAUDE_CODE_MAX_CONTEXT_TOKENS=872000
+  "$HOME/.local/bin/claude" "$@"
+)
+
+claudex-enable() {
+  case "$#:$1" in
+    1:true) alias claude=claudex ;;
+    1:false) (( ! ${+aliases[claude]} )) || unalias claude ;;
+    *) print -u2 'Использование: claudex-enable true|false'; return 2 ;;
+  esac
 }

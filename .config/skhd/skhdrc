@@ -55,3 +55,19 @@ alt - return: open -na /Applications/Ghostty.app
 # alt - return: open -na 'alacritty'`
 # alt - return: (LABEL=$(uuidgen) && yabai -m signal --add event="window_created" label="$LABEL" app="^WezTerm$" action="yabai -m window \$YABAI_WINDOW_ID --focus && yabai -m signal --remove $LABEL") && (/Applications/WezTerm.app/Contents/MacOS/wezterm || open -na /Applications/WezTerm.app)
 alt - t: open ~
+
+# kz-vdi: let Moonlight handle remote shortcuts
+.blacklist [
+  "moonlight"
+]
+
+# kz-vdi: local Spaces via skhd
+alt - 1: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x12'
+alt - 2: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x13'
+alt - 3: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x14'
+alt - 4: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x15'
+alt - 5: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x17'
+alt - 6: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x16'
+alt - 7: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x1A'
+alt - 8: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x1C'
+alt - 9: /opt/homebrew/bin/skhd -k 'ctrl + alt + cmd - 0x19'

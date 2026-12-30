@@ -96,6 +96,7 @@ echo "Copying Claude Code settings..."
 mkdir -p "$HOME/.claude"
 cp "$DOTFILES_DIR/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 chmod +x "$HOME/.claude/statusline.sh"
+cp "$DOTFILES_DIR/claude/keybindings.json" "$HOME/.claude/keybindings.json"
 CLAUDE_SETTINGS="$HOME/.claude/settings.json"
 [ -f "$CLAUDE_SETTINGS" ] || echo '{}' >"$CLAUDE_SETTINGS"
 jq -s '.[0] * .[1]' "$CLAUDE_SETTINGS" "$DOTFILES_DIR/claude/settings.json" >"$CLAUDE_SETTINGS.tmp" &&

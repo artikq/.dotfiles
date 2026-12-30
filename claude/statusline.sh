@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 input=$(cat)
 
 # Colors
@@ -53,10 +53,10 @@ else BAR_COLOR="$GREEN"; fi
 BAR_WIDTH=10
 FILLED=$((PCT * BAR_WIDTH / 100))
 EMPTY=$((BAR_WIDTH - FILLED))
-if [ "$(uname)" = "Darwin" ]; then FILL_CHAR='█'; EMPTY_CHAR='░'; else FILL_CHAR='#'; EMPTY_CHAR='.'; fi
+FILL_CHAR='█'; EMPTY_CHAR='░'
 BAR=""
-[ "$FILLED" -gt 0 ] && BAR=$(printf "%${FILLED}s" | tr ' ' "$FILL_CHAR")
-[ "$EMPTY" -gt 0 ] && BAR="${BAR}$(printf "%${EMPTY}s" | tr ' ' "$EMPTY_CHAR")"
+[ "$FILLED" -gt 0 ] && printf -v BAR "%${FILLED}s" "" && BAR="${BAR// /$FILL_CHAR}"
+[ "$EMPTY" -gt 0 ] && printf -v PAD "%${EMPTY}s" "" && BAR="${BAR}${PAD// /$EMPTY_CHAR}"
 
 # --- Cost & duration ---
 COST_FMT=$(printf '$%.2f' "$COST")

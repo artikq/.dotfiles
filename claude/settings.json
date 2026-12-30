@@ -82,5 +82,19 @@
         "repo": "DietrichGebert/ponytail"
       }
     }
+  },
+  "permissions": {
+    "allow": [
+      "All",
+      "Bash(git fetch:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(npm test:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run eslint:fix:*)",
+      "Bash(find:*)",
+      "Bash(notesctl *)",
+      "Bash(aqueductctl *)"
+    ],
+    "defaultMode": "auto"
   }
 }
